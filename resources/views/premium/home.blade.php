@@ -26,11 +26,38 @@
                         Publicaciones verificadas, contacto directo y vehiculos seleccionados para que compres con mas confianza.
                     </p>
 
-                    <form action="{{ route('premium.vehicles.index') }}" class="mt-8 grid gap-3 rounded-lg border border-white/10 bg-white p-3 shadow-2xl shadow-slate-950/30 sm:grid-cols-[1fr_1fr_1fr_auto]">
-                        <input type="text" name="marca" placeholder="Marca" class="rounded-md border-slate-200 text-sm text-slate-900 focus:border-[#0066ff] focus:ring-[#0066ff]">
-                        <input type="text" name="modelo" placeholder="Modelo" class="rounded-md border-slate-200 text-sm text-slate-900 focus:border-[#0066ff] focus:ring-[#0066ff]">
-                        <input type="text" name="precio" placeholder="Precio maximo" class="rounded-md border-slate-200 text-sm text-slate-900 focus:border-[#0066ff] focus:ring-[#0066ff]">
-                        <button class="rounded-md bg-[#0066ff] px-6 py-3 text-sm font-black text-white transition hover:bg-blue-500">Buscar</button>
+                    <form action="{{ route('premium.vehicles.index') }}" method="GET" class="mt-8 rounded-lg border border-white/10 bg-white p-4 text-slate-950 shadow-2xl shadow-slate-950/30">
+                        <div class="grid gap-3 lg:grid-cols-[1fr_auto_auto]">
+                            <label class="block">
+                                <span class="sr-only">Busqueda general</span>
+                                <input type="text"
+                                       name="q"
+                                       placeholder="Buscar por marca, modelo, versión, año, kilometraje..."
+                                       class="w-full rounded-md border-slate-200 px-4 py-3 text-base font-bold text-slate-900 placeholder:text-slate-400 focus:border-[#0066ff] focus:ring-[#0066ff]">
+                            </label>
+                            <button class="rounded-md bg-[#0066ff] px-7 py-3 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-blue-500">
+                                Buscar
+                            </button>
+                            <a href="{{ route('premium.home') }}"
+                               class="inline-flex items-center justify-center rounded-md border border-slate-200 px-5 py-3 text-sm font-black text-slate-700 transition hover:border-[#0066ff] hover:text-[#0066ff]">
+                                Limpiar
+                            </a>
+                        </div>
+
+                        <div class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                            <input type="text" name="marca" placeholder="Marca" class="rounded-md border-slate-200 text-sm font-semibold focus:border-[#0066ff] focus:ring-[#0066ff]">
+                            <input type="text" name="modelo" placeholder="Modelo" class="rounded-md border-slate-200 text-sm font-semibold focus:border-[#0066ff] focus:ring-[#0066ff]">
+                            <input type="text" name="anio" placeholder="Año" class="rounded-md border-slate-200 text-sm font-semibold focus:border-[#0066ff] focus:ring-[#0066ff]">
+                            <input type="text" name="precio_maximo" placeholder="Precio máximo" class="rounded-md border-slate-200 text-sm font-semibold focus:border-[#0066ff] focus:ring-[#0066ff]">
+                            <input type="text" name="kilometros" placeholder="Kilómetros" class="rounded-md border-slate-200 text-sm font-semibold focus:border-[#0066ff] focus:ring-[#0066ff]">
+                            <input type="text" name="ubicacion" placeholder="Ubicación" class="rounded-md border-slate-200 text-sm font-semibold focus:border-[#0066ff] focus:ring-[#0066ff]">
+                            <select name="estado" class="rounded-md border-slate-200 text-sm font-semibold text-slate-500 focus:border-[#0066ff] focus:ring-[#0066ff]">
+                                <option value="">Estado</option>
+                                <option>Usado</option>
+                                <option>Nuevo</option>
+                                <option>Destacado</option>
+                            </select>
+                        </div>
                     </form>
 
                     <div class="mt-6 grid gap-2 text-sm font-bold text-slate-200 sm:grid-cols-2">
