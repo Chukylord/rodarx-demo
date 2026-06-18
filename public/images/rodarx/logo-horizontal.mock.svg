@@ -1,0 +1,12 @@
+<svg width="520" height="120" viewBox="0 0 520 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="520" height="120" fill="none"/>
+  <g>
+    <rect x="10" y="18" width="84" height="84" rx="18" fill="#0066ff"/>
+    <path d="M31 75L49 44H64L46 75H31Z" fill="white"/>
+    <path d="M49 75L67 44H82L64 75H49Z" fill="#0d1120"/>
+    <path d="M30 82H77" stroke="white" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <text x="118" y="62" fill="white" font-family="Josefin Sans, Arial, sans-serif" font-size="44" font-weight="700">Rodar</text>
+  <text x="278" y="62" fill="#0066ff" font-family="Josefin Sans, Arial, sans-serif" font-size="48" font-weight="700">X</text>
+  <text x="120" y="86" fill="#cbd5e1" font-family="Josefin Sans, Arial, sans-serif" font-size="18" font-weight="500">Tu portal de vehiculos</text>
+</svg>

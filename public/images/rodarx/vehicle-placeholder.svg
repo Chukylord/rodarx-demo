@@ -1,0 +1,13 @@
+<svg width="900" height="560" viewBox="0 0 900 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="560" fill="#f8fafc"/>
+  <rect x="36" y="36" width="828" height="488" rx="18" fill="#0d1120"/>
+  <path d="M130 354C168 285 236 244 327 232H557C632 232 689 257 737 308L796 372H189L130 354Z" fill="white"/>
+  <path d="M283 299C310 275 344 263 385 263H471V310H272L283 299Z" fill="#0066ff"/>
+  <path d="M502 263H554C606 263 640 279 671 310H502V263Z" fill="#0066ff"/>
+  <path d="M152 374H784" stroke="#0066ff" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="300" cy="391" r="58" fill="#0d1120"/>
+  <circle cx="300" cy="391" r="28" fill="#0066ff"/>
+  <circle cx="625" cy="391" r="58" fill="#0d1120"/>
+  <circle cx="625" cy="391" r="28" fill="#0066ff"/>
+  <text x="450" y="126" text-anchor="middle" fill="#cbd5e1" font-family="Josefin Sans, Arial, sans-serif" font-size="28" font-weight="700">Imagen demo del vehiculo</text>
+</svg>
