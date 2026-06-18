@@ -104,4 +104,23 @@ class AdminController extends Controller
 
         return view('admin.dashboard', compact('stats', 'publicaciones', 'vendedores'));
     }
+
+    public function premiumDashboard()
+    {
+        $stats = [
+            ['label' => 'Publicaciones activas', 'value' => 42, 'trend' => '+12%'],
+            ['label' => 'Pendientes', 'value' => 7, 'trend' => 'Revision'],
+            ['label' => 'Vendedores activos', 'value' => 18, 'trend' => '+4'],
+            ['label' => 'Banners activos', 'value' => 5, 'trend' => '3 premium'],
+        ];
+
+        $publicaciones = [
+            ['vehiculo' => 'Toyota Corolla XEI', 'vendedor' => 'Marina Peralta', 'estado' => 'Activa', 'color' => 'green', 'precio' => 'USD 24.500', 'score' => 94],
+            ['vehiculo' => 'Volkswagen Amarok V6', 'vendedor' => 'Cordoba Motors', 'estado' => 'En revision', 'color' => 'amber', 'precio' => 'USD 39.500', 'score' => 88],
+            ['vehiculo' => 'Fiat Cronos Precision', 'vendedor' => 'Sofia Molina', 'estado' => 'Activa', 'color' => 'green', 'precio' => '$ 23.500.000', 'score' => 96],
+            ['vehiculo' => 'Chevrolet Cruze LTZ', 'vendedor' => 'Lucas Aimar', 'estado' => 'Vencida', 'color' => 'red', 'precio' => 'USD 15.700', 'score' => 72],
+        ];
+
+        return view('premium.admin.dashboard', compact('stats', 'publicaciones'));
+    }
 }

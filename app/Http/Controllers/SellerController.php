@@ -154,4 +154,55 @@ class SellerController extends Controller
 
         return view('seller.metrics', compact('stats', 'vehiculos', 'semanal'));
     }
+
+    public function premiumCreate()
+    {
+        return view('premium.seller.create');
+    }
+
+    public function premiumDashboard()
+    {
+        $vehicles = [
+            [
+                'titulo' => 'Toyota Corolla XEI 2.0',
+                'precio' => 'USD 24.500',
+                'estado' => 'Activa',
+                'avance' => 82,
+                'visitas' => 624,
+                'consultas' => 18,
+                'ranking' => 'Top 20%',
+                'insight' => '+18% visitas vs semana pasada',
+                'image' => 'images/rodarx/premium/car-1.jpg',
+            ],
+            [
+                'titulo' => 'Ford Ranger Limited 4x4',
+                'precio' => 'USD 46.000',
+                'estado' => 'En revision',
+                'avance' => 68,
+                'visitas' => 312,
+                'consultas' => 7,
+                'ranking' => 'Alta demanda',
+                'insight' => 'Subir 3 fotos mas puede aumentar consultas',
+                'image' => 'images/rodarx/premium/car-3.jpg',
+            ],
+            [
+                'titulo' => 'Fiat Cronos Precision',
+                'precio' => '$ 23.500.000',
+                'estado' => 'Activa',
+                'avance' => 91,
+                'visitas' => 438,
+                'consultas' => 12,
+                'ranking' => 'Buen precio',
+                'insight' => '5 contactos por WhatsApp esta semana',
+                'image' => 'images/rodarx/premium/car-5.jpg',
+            ],
+        ];
+
+        return view('premium.seller.dashboard', compact('vehicles'));
+    }
+
+    public function premiumPlan()
+    {
+        return view('premium.seller.plan');
+    }
 }

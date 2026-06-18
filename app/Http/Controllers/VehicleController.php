@@ -277,6 +277,96 @@ class VehicleController extends Controller
         return view('vehicles.show', compact('vehicle'));
     }
 
+    public function premiumHome()
+    {
+        return view('premium.home', [
+            'vehicles' => $this->premiumVehicles(),
+        ]);
+    }
+
+    public function premiumIndex(Request $request)
+    {
+        $vehicles = $this->premiumVehicles();
+        $orden = $request->get('orden', 'recomendados');
+
+        if ($orden === 'menor_precio') {
+            usort($vehicles, function ($a, $b) {
+                return $this->precioNumero($a['precio']) <=> $this->precioNumero($b['precio']);
+            });
+        }
+
+        if ($orden === 'mayor_precio') {
+            usort($vehicles, function ($a, $b) {
+                return $this->precioNumero($b['precio']) <=> $this->precioNumero($a['precio']);
+            });
+        }
+
+        if ($orden === 'mas_recientes') {
+            usort($vehicles, function ($a, $b) {
+                return $b['anio'] <=> $a['anio'];
+            });
+        }
+
+        if ($orden === 'menor_km') {
+            usort($vehicles, function ($a, $b) {
+                return $this->kmNumero($a['km']) <=> $this->kmNumero($b['km']);
+            });
+        }
+
+        return view('premium.vehicles.index', compact('vehicles', 'orden'));
+    }
+
+    public function premiumShow($id)
+    {
+        $vehicle = collect($this->premiumVehicles())->firstWhere('id', (int) $id);
+
+        if (!$vehicle) {
+            abort(404);
+        }
+
+        return view('premium.vehicles.show', compact('vehicle'));
+    }
+
+    private function premiumVehicles(): array
+    {
+        $images = [
+            'images/rodarx/premium/car-1.jpg',
+            'images/rodarx/premium/car-2.jpg',
+            'images/rodarx/premium/car-3.jpg',
+            'images/rodarx/premium/car-4.jpg',
+            'images/rodarx/premium/car-5.jpg',
+            'images/rodarx/premium/hero-car.jpg',
+        ];
+
+        $consultas = [18, 31, 24, 12, 27, 16];
+        $scores = [94, 91, 88, 82, 96, 90];
+
+        $vehicles = $this->vehicles();
+
+        return array_map(function (array $vehicle, int $index) use ($images, $consultas, $scores) {
+            $badges = ['VERIFICADO'];
+
+            if ($index % 2 === 0) {
+                $badges[] = 'FINANCIACION';
+            }
+
+            if (($vehicle['estado_general_puntaje'] ?? 0) >= 8) {
+                $badges[] = 'GARANTIA';
+            }
+
+            return array_merge($vehicle, [
+                'imagen' => $images[$index % count($images)],
+                'consultas' => $consultas[$index] ?? 14,
+                'vistos' => 420 + ($index * 73),
+                'score_confianza' => $scores[$index] ?? 87,
+                'badges_premium' => $badges,
+                'variacion_precio' => $index % 2 === 0 ? 'Bajo USD 1.000' : 'Precio estable',
+                'demanda' => $index % 3 === 0 ? 'Alta demanda' : 'Buen ritmo de consultas',
+                'categoria' => $index % 2 === 0 ? 'Oportunidad' : 'Destacado',
+            ]);
+        }, $vehicles, array_keys($vehicles));
+    }
+
     private function precioNumero($precio): int
     {
         $numero = str_replace(['USD', '$', '.', ' '], '', $precio);

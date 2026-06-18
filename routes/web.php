@@ -13,6 +13,17 @@ Route::get('/', [VehicleController::class, 'home'])->name('home');
 Route::get('/vehiculos', [VehicleController::class, 'index'])->name('vehicles.index');
 Route::get('/vehiculos/{id}', [VehicleController::class, 'show'])->name('vehicles.show');
 
+// Preview visual premium: Opcion 2 Rodar X
+Route::prefix('opcion-2')->name('premium.')->group(function () {
+    Route::get('/', [VehicleController::class, 'premiumHome'])->name('home');
+    Route::get('/vehiculos', [VehicleController::class, 'premiumIndex'])->name('vehicles.index');
+    Route::get('/vehiculos/{id}', [VehicleController::class, 'premiumShow'])->name('vehicles.show');
+    Route::get('/vendedor/carga', [SellerController::class, 'premiumCreate'])->name('seller.create');
+    Route::get('/vendedor/dashboard', [SellerController::class, 'premiumDashboard'])->name('seller.dashboard');
+    Route::get('/vendedor/plan', [SellerController::class, 'premiumPlan'])->name('seller.plan');
+    Route::get('/admin', [AdminController::class, 'premiumDashboard'])->name('admin.dashboard');
+});
+
 // Dashboard general: redirige según el rol del usuario
 Route::get('/dashboard', function () {
     $user = Auth::user();
